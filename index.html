@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Her 💌</title>
+<style>
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: "Poppins", sans-serif;
+    background-color: #02110C;
+    color: #E0E0E0;
+    overflow-x: hidden;
+  }
+
+  header {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    background: rgba(2, 17, 12, 0.9);
+    color: #E0E0E0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 40px;
+    z-index: 1000;
+    backdrop-filter: blur(6px);
+  }
+
+  header h1 {
+    font-size: 1.2rem;
+  }
+
+  nav a {
+    color: #E0E0E0;
+    text-decoration: none;
+    margin-left: 25px;
+    font-weight: 500;
+    transition: 0.3s;
+  }
+
+  nav a:hover {
+    color: #A3835F;
+  }
+
+  section {
+    width: 100%;
+    min-height: 100vh;
+    padding: 120px 80px 60px;
+  }
+
+  /* Home Section */
+  #home {
+    background: linear-gradient(to bottom, #16302B, #02110C);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  #home h2 {
+    font-size: 3rem;
+    margin-bottom: 20px;
+    color: #E0E0E0;
+    animation: fadeInUp 1.2s ease forwards;
+  }
+
+  #home p {
+    max-width: 700px;
+    line-height: 1.8;
+    font-size: 1.1rem;
+    color: #E0E0E0;
+    animation: fadeInUp 1.8s ease forwards;
+  }
+
+  /* Designs Section */
+  #designs {
+    background-color: #16302B;
+  }
+
+  .design-image {
+    width: 100%;
+    height: 100vh;
+    object-fit: cover;
+    display: block;
+    margin-bottom: 5px;
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 1.2s ease, transform 1.2s ease;
+  }
+
+  .design-image.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .to-scrapbook {
+    text-align: center;
+    margin: 100px 0;
+  }
+
+  .to-scrapbook a {
+    background-color: #A3835F;
+    color: #02110C;
+    padding: 15px 30px;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: background-color 0.3s ease, transform 0.3s ease;
+  }
+
+  .to-scrapbook a:hover {
+    background-color: #E0E0E0;
+    transform: scale(1.05);
+  }
+
+  /* Scrapbook Section */
+  #scrapbook {
+    background-color: #380516;
+  }
+
+  .scrap-page {
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    margin-bottom: 10px;
+  }
+
+  .scrap-page img {
+    width: 80%;
+    height: auto;
+    border-radius: 12px;
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.4);
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 1.2s ease, transform 1.2s ease;
+  }
+
+  .scrap-page img.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  footer {
+    background-color: #02110C;
+    text-align: center;
+    padding: 40px 0;
+    color: #A3835F;
+    font-size: 0.9rem;
+  }
+
+  @keyframes fadeInUp {
+    0% {opacity: 0; transform: translateY(20px);}
+    100% {opacity: 1; transform: translateY(0);}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>For Her 💌</h1>
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#designs">Designs</a>
+    <a href="#scrapbook">Scrapbook</a>
+  </nav>
+</header>
+
+<!-- Home Section -->
+<section id="home">
+  <h2>Happy Birthday My Love 💖</h2>
+  <p>
+    This space is made just for you — a walk through the designs, memories, and pages that carry my heart.  
+    Scroll down and see what I’ve built for you. Every part of it is a small piece of how much I care.
+  </p>
+</section>
+
+<!-- Designs Section -->
+<section id="designs">
+  <img src="Untitled-5.png" alt="Design 1" class="design-image">
+  <img src="Untitled-4.png" alt="Design 2" class="design-image">
+  <img src="Untitled-3.png" alt="Design 3" class="design-image">
+  <img src="PHOOL.png" alt="Design 4" class="design-image">
+
+  <div class="to-scrapbook">
+    <a href="#scrapbook">Go to Scrapbook 💌</a>
+  </div>
+</section>
+
+<!-- Scrapbook Section -->
+<section id="scrapbook">
+  <div class="scrap-page"><img src="1.png" alt="Scrapbook Page 1"></div>
+  <div class="scrap-page"><img src="2.png" alt="Scrapbook Page 2"></div>
+  <div class="scrap-page"><img src="3.png" alt="Scrapbook Page 3"></div>
+</section>
+
+<footer>
+  Made with love 💕 | For Her
+</footer>
+
+<script>
+  const revealElements = document.querySelectorAll('.design-image, .scrap-page img');
+
+  const revealOnScroll = () => {
+    const triggerBottom = window.innerHeight * 0.85;
+    revealElements.forEach(el => {
+      const boxTop = el.getBoundingClientRect().top;
+      if (boxTop < triggerBottom) {
+        el.classList.add('visible');
+      }
+    });
+  };
+
+  window.addEventListener('scroll', revealOnScroll);
+  revealOnScroll();
+</script>
+
+</body>
+</html>
